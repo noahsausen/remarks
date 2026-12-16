@@ -11,6 +11,10 @@ export default function Home() {
 
   useEffect(() => {
     const generateRelativeDate = (timestamp) => {
+      if (timestamp === undefined) {
+        return "";
+      }
+
       try {
         let relativeDate = formatDistanceToNow(timestamp, {addSuffix: true}).replace("about", "");
         if (relativeDate === "less than a minute ago") {
@@ -18,7 +22,7 @@ export default function Home() {
         }
         return relativeDate;
       } catch (error) {
-        return "old";
+        return "";
       }
     }
 

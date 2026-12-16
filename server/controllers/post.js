@@ -28,7 +28,7 @@ exports.getAllPosts = async (req, res) => {
   try {
     const verified = await verifyToken(req);
 
-    const posts = await Post.find();
+    const posts = await Post.find().sort({ _id: -1 });
     res.status(200).send({message: 'Got all posts successfully', posts: posts, user: verified.user.username});
   } catch (error) {
     return res.status(500).send({message: 'Internal Server Error'});
@@ -40,7 +40,7 @@ exports.getUserPosts = async (req, res) => {
   try {
     await verifyToken(req);
 
-    const posts = await Post.find({author: req.body.author});
+    const posts = await Post.find({author: req.body.author}).sort({ _id: -1 });
     res.status(200).send({message: 'Got user posts successfully', posts: posts});
   } catch (error) {
     return res.status(500).send({message: 'Internal Server Error'});

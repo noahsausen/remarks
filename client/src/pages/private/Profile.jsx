@@ -10,6 +10,10 @@ export default function Profile() {
 
   useEffect(() => {
     const generateRelativeDate = (timestamp) => {
+      if (timestamp === undefined) {
+        return "";
+      }
+
       try {
         let relativeDate = formatDistanceToNow(timestamp, {addSuffix: true}).replace("about", "");
         if (relativeDate === "less than a minute ago") {
@@ -17,7 +21,7 @@ export default function Profile() {
         }
         return relativeDate;
       } catch (error) {
-        return "old";
+        return "";
       }
     }
 
